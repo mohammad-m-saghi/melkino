@@ -1,0 +1,133 @@
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-background: oklch(1 0 0);
+  --color-foreground: oklch(0.145 0 0);
+  --color-primary: oklch(0.405 0.064 242);
+  --color-primary-foreground: oklch(1 0 0);
+  --color-secondary: oklch(0.92 0.005 265);
+  --color-secondary-foreground: oklch(0.145 0 0);
+  --color-muted: oklch(0.96 0.005 265);
+  --color-muted-foreground: oklch(0.55 0.01 265);
+  --color-border: oklch(0.92 0.005 265);
+  --color-input: oklch(0.92 0.005 265);
+  --color-ring: oklch(0.8 0.03 242);
+  --radius: 0.5rem;
+}
+
+@layer base {
+  :root {
+    --background: var(--color-background);
+    --foreground: var(--color-foreground);
+    --primary: var(--color-primary);
+    --primary-foreground: var(--color-primary-foreground);
+    --secondary: var(--color-secondary);
+    --secondary-foreground: var(--color-secondary-foreground);
+    --muted: var(--color-muted);
+    --muted-foreground: var(--color-muted-foreground);
+    --border: var(--color-border);
+    --input: var(--color-input);
+    --ring: var(--color-ring);
+  }
+
+  .dark {
+    --background: oklch(0.145 0 0);
+    --foreground: oklch(0.95 0.005 265);
+    --primary: oklch(0.65 0.1 242);
+    --primary-foreground: oklch(1 0 0);
+    --secondary: oklch(0.2 0.01 265);
+    --secondary-foreground: oklch(0.95 0.005 265);
+    --muted: oklch(0.25 0.01 265);
+    --muted-foreground: oklch(0.65 0.01 265);
+    --border: oklch(0.3 0.01 265);
+    --input: oklch(0.3 0.01 265);
+    --ring: oklch(0.45 0.05 242);
+  }
+
+  html,
+  body {
+    padding: 0;
+    margin: 0;
+    font-family: 'Vazirmatn', system-ui, sans-serif;
+    direction: rtl;
+    text-align: right;
+    background-color: var(--background);
+    color: var(--foreground);
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 900;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+  /* انیمیشن‌های پویا */
+  .animate-fade-slide {
+    animation: fadeSlide 1.5s ease-out forwards;
+  }
+
+  @keyframes fadeSlide {
+    from {
+      opacity: 0;
+      transform: translateY(80px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .hover-glow-scale {
+    transition: all 0.3s ease;
+  }
+
+  .hover-glow-scale:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(0, 128, 0, 0.5);
+  }
+
+  .ripple {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ripple::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    opacity: 0;
+    transition: width 0.5s ease, height 0.5s ease, opacity 0.5s ease;
+  }
+
+  .ripple:active::after {
+    width: 300px;
+    height: 300px;
+    opacity: 1;
+  }
+
+  .skeleton-loading {
+    animation: skeleton-pulse 1.5s ease-in-out infinite;
+  }
+
+  @keyframes skeleton-pulse {
+    0% {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+    50% {
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+    100% {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+  }
+}
